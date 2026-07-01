@@ -1,0 +1,9 @@
+.venv/
+.ulpi/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.spec
+app/data/poems.db

@@ -1,0 +1,508 @@
+/* SongCi Reader QSS. Runtime code appends light/dark token values. */
+
+* {
+    font-family: "LXGW WenKai", "Microsoft YaHei";
+}
+
+QWidget {
+    font-size: @font-base;
+}
+
+QMainWindow, QWidget#AppRoot {
+    background: @background;
+    color: @text;
+}
+
+QWidget#Sidebar {
+    background: @surface;
+    border-right: 1px solid @border;
+}
+
+QLabel#AppTitle {
+    font-size: @font-app-title;
+    font-weight: 600;
+    color: @text;
+    padding: 0 2px 10px 2px;
+}
+
+QPushButton, QLineEdit, QTextEdit {
+    border: 1px solid @border;
+    border-radius: 6px;
+    background: @elevated;
+    color: @text;
+}
+
+QPushButton {
+    min-height: 30px;
+    padding: 4px 10px;
+    font-weight: 500;
+}
+
+QPushButton:hover {
+    background: @accent-soft;
+}
+
+QPushButton:disabled {
+    color: @subtle;
+    background: @surface;
+}
+
+QPushButton#PrimaryButton {
+    color: white;
+    background: @accent;
+    border-color: @accent;
+}
+
+QPushButton#PrimaryButton:hover {
+    background: @accent;
+    border-color: @accent;
+}
+
+QPushButton#GhostButton {
+    color: @text;
+    background: transparent;
+    border-color: @border;
+    min-height: 28px;
+    padding: 3px 10px;
+}
+
+QPushButton#NavButton {
+    color: @text;
+    background: transparent;
+    border-color: transparent;
+    text-align: left;
+    min-height: 34px;
+    padding: 4px 10px 4px 12px;
+}
+
+QPushButton#NavButton:hover {
+    background: @accent-soft;
+    border-color: transparent;
+}
+
+QPushButton#NavButton[tone="today"]:hover {
+    background: @tag-gold;
+}
+
+QPushButton#NavButton[tone="search"]:hover {
+    background: @tag-blue;
+}
+
+QPushButton#NavButton[tone="favorite"]:hover {
+    background: @tag-purple;
+}
+
+QPushButton#NavButton:checked {
+    background: @bookmark-soft;
+    color: @bookmark;
+    border-left: 3px solid @bookmark;
+    border-top: 1px solid @bookmark-soft;
+    border-right: 1px solid @bookmark-soft;
+    border-bottom: 1px solid @bookmark-soft;
+}
+
+QPushButton#NavButton[tone="search"]:checked {
+    background: @tag-blue;
+    color: @accent;
+    border-left: 3px solid @accent;
+    border-top: 1px solid @tag-blue;
+    border-right: 1px solid @tag-blue;
+    border-bottom: 1px solid @tag-blue;
+}
+
+QPushButton#NavButton[tone="favorite"]:checked {
+    background: @tag-purple;
+    color: @favorite;
+    border-left: 3px solid @favorite;
+    border-top: 1px solid @tag-purple;
+    border-right: 1px solid @tag-purple;
+    border-bottom: 1px solid @tag-purple;
+}
+
+QPushButton#SettingsButton {
+    color: @muted;
+    background: transparent;
+    border-color: transparent;
+    text-align: left;
+    min-height: 34px;
+    padding: 4px 10px;
+    font-weight: 500;
+}
+
+QPushButton#SettingsButton:hover {
+    color: @text;
+    background: @tag-purple;
+    border-color: transparent;
+}
+
+QPushButton#StarButton {
+    border: none;
+    background: transparent;
+    color: @favorite;
+    font-size: @font-star;
+    min-width: 38px;
+    max-width: 38px;
+    min-height: 38px;
+    padding: 0;
+}
+
+QPushButton#StarButton:hover {
+    background: @bookmark-soft;
+    border-radius: 19px;
+}
+
+QPushButton#GhostButton:hover {
+    background: @accent-soft;
+}
+
+QPushButton#InlineButton {
+    color: @bookmark;
+    background: transparent;
+    border-color: transparent;
+    min-height: 24px;
+    padding: 2px 4px;
+}
+
+QPushButton#InlineButton:hover {
+    background: @bookmark-soft;
+    border-color: @bookmark-soft;
+}
+
+QPushButton#EditButton {
+    color: @text;
+    background: transparent;
+    border-color: @border;
+    min-height: 30px;
+    padding: 3px 12px;
+}
+
+QPushButton#EditButton:hover {
+    color: @accent;
+    background: @accent-soft;
+}
+
+QPushButton#ModeButton {
+    color: @muted;
+    background: transparent;
+    border-color: @border;
+    min-height: 28px;
+    padding: 3px 12px;
+}
+
+QPushButton#ModeButton:hover {
+    color: @text;
+    background: @accent-soft;
+}
+
+QPushButton#ModeButton:checked {
+    color: @accent;
+    background: @accent-soft;
+    border-color: @accent;
+}
+
+QLineEdit {
+    min-height: 30px;
+    padding: 2px 10px;
+}
+
+QTextEdit {
+    padding: 10px;
+    line-height: 175%;
+}
+
+QLineEdit:focus, QTextEdit:focus {
+    border-color: @accent;
+    background: @elevated;
+}
+
+QTreeWidget, QListWidget {
+    background: transparent;
+    color: @text;
+    border: none;
+    outline: none;
+}
+
+QTreeWidget QScrollBar:vertical, QListWidget QScrollBar:vertical, QScrollArea QScrollBar:vertical {
+    background: transparent;
+    width: 8px;
+    margin: 4px 0 4px 0;
+}
+
+QTreeWidget QScrollBar::handle:vertical, QListWidget QScrollBar::handle:vertical, QScrollArea QScrollBar::handle:vertical {
+    background: transparent;
+    border-radius: 4px;
+    min-height: 32px;
+}
+
+QTreeWidget:hover QScrollBar::handle:vertical, QListWidget:hover QScrollBar::handle:vertical, QScrollArea:hover QScrollBar::handle:vertical {
+    background: @subtle;
+}
+
+QTreeWidget QScrollBar::add-line:vertical, QTreeWidget QScrollBar::sub-line:vertical,
+QListWidget QScrollBar::add-line:vertical, QListWidget QScrollBar::sub-line:vertical,
+QScrollArea QScrollBar::add-line:vertical, QScrollArea QScrollBar::sub-line:vertical {
+    height: 0;
+    background: transparent;
+}
+
+QTreeWidget QScrollBar::add-page:vertical, QTreeWidget QScrollBar::sub-page:vertical,
+QListWidget QScrollBar::add-page:vertical, QListWidget QScrollBar::sub-page:vertical,
+QScrollArea QScrollBar::add-page:vertical, QScrollArea QScrollBar::sub-page:vertical {
+    background: transparent;
+}
+
+QTreeWidget {
+    padding-top: 8px;
+}
+
+QTreeWidget::item, QListWidget::item {
+    min-height: 32px;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+QTreeWidget::item:hover, QListWidget::item:hover {
+    background: @accent-soft;
+}
+
+QTreeWidget::item:selected, QListWidget::item:selected {
+    background: @bookmark-soft;
+    color: @bookmark;
+    border-left: 3px solid @bookmark;
+}
+
+QScrollArea {
+    border: none;
+    background: @background;
+}
+
+QWidget#ReaderSurface {
+    background: @background;
+}
+
+QLabel#PoemTitle {
+    font-size: @font-title;
+    font-weight: 600;
+    color: @text;
+}
+
+QLabel#PoemAuthor {
+    font-size: @font-base;
+    color: @bookmark;
+    padding-bottom: 10px;
+}
+
+QLabel#SectionTitle {
+    font-size: @font-section;
+    font-weight: 600;
+    color: @bookmark;
+    padding-top: 8px;
+}
+
+QLabel#PoemContent {
+    font-size: @font-original;
+    line-height: 190%;
+    color: @text;
+}
+
+QLabel#PoemOriginal {
+    font-size: @font-original;
+    line-height: 205%;
+    color: @text;
+}
+
+QLabel#PoemNotes {
+    font-size: @font-base;
+    line-height: 175%;
+    color: @notes-text;
+}
+
+QLabel#PoemTranslation {
+    font-size: @font-body;
+    line-height: 190%;
+    color: @translation-text;
+}
+
+QLabel#PoetBio {
+    font-size: @font-body;
+    line-height: 185%;
+    color: @text;
+}
+
+QLabel#SectionBody {
+    font-size: @font-body;
+    line-height: 185%;
+    color: @muted;
+}
+
+QWidget#RecordsPanel {
+    border: none;
+    padding-top: 0;
+    margin-top: 0;
+}
+
+QLabel#RecordText {
+    color: @muted;
+    font-size: @font-small;
+    line-height: 165%;
+}
+
+QLabel#TagChip {
+    color: @muted;
+    background: @tag-gold;
+    border: 1px solid @border;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: @font-base;
+}
+
+QPushButton#TagChipButton {
+    color: @accent;
+    background: @tag-green;
+    border: none;
+    border-radius: 12px;
+    min-height: 24px;
+    padding: 2px 9px;
+    font-size: @font-small;
+    font-weight: 400;
+}
+
+QPushButton#TagChipButton:hover {
+    color: @accent;
+    background: @accent-soft;
+    border: none;
+}
+
+QPushButton#TagChipButton[tone="blue"] {
+    color: @notes-text;
+    background: @tag-blue;
+}
+
+QPushButton#TagChipButton[tone="purple"] {
+    color: @favorite;
+    background: @tag-purple;
+}
+
+QPushButton#TagChipButton[tone="gold"] {
+    color: @bookmark;
+    background: @tag-gold;
+}
+
+QPushButton#TagAddButton {
+    color: @accent;
+    background: transparent;
+    border-color: transparent;
+    min-height: 24px;
+    padding: 1px 4px;
+    font-size: @font-small;
+    font-weight: 400;
+}
+
+QPushButton#TagAddButton:hover {
+    color: @accent;
+    background: @accent-soft;
+    border-color: transparent;
+}
+
+QPushButton#TagTextButton {
+    color: @muted;
+    background: transparent;
+    border-color: transparent;
+    min-height: 28px;
+    padding: 2px 6px;
+    font-size: @font-small;
+    font-weight: 400;
+}
+
+QPushButton#TagTextButton:hover {
+    color: @accent;
+    background: @accent-soft;
+    border-color: transparent;
+}
+
+QTextEdit#RecordNoteEdit {
+    min-height: 112px;
+    background: @note-bg;
+    color: @text;
+    border-color: @border;
+    font-size: @font-base;
+}
+
+QLabel#NotePreview {
+    color: @muted;
+    background: transparent;
+    border: none;
+    font-size: @font-base;
+    line-height: 170%;
+    padding: 2px 0;
+}
+
+QLabel#NotePreview[empty="true"] {
+    color: @subtle;
+    font-size: @font-small;
+}
+
+QPushButton#RecordButton {
+    color: @muted;
+    background: transparent;
+    border-color: @border;
+    min-height: 28px;
+    padding: 2px 10px;
+}
+
+QPushButton#RecordButton:hover {
+    color: @accent;
+    background: @accent-soft;
+}
+
+QFrame#PoemSpine {
+    background: @bookmark;
+    max-width: 2px;
+    min-width: 2px;
+}
+
+QWidget#Drawer {
+    background: @surface;
+    border-right: 1px solid @border;
+}
+
+QLabel#DrawerTitle {
+    font-size: 18px;
+    font-weight: 600;
+    color: @text;
+}
+
+QLabel#MutedText {
+    color: @subtle;
+    font-size: @font-small;
+}
+
+QLabel#EmptyState {
+    color: @muted;
+    font-size: @font-base;
+}
+
+QLabel#ErrorText {
+    color: @danger;
+}
+
+QDialog#SettingsDialog {
+    background: @background;
+    color: @text;
+}
+
+QLabel#DialogTitle {
+    font-size: @font-app-title;
+    font-weight: 600;
+    color: @text;
+}
+
+QRadioButton#ThemeRadio {
+    color: @text;
+    min-height: 30px;
+    padding: 3px 0;
+}
+
+QRadioButton#ThemeRadio:hover {
+    color: @accent;
+}
